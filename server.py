@@ -45,5 +45,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     with ReusableTCPServer((HOST, PORT), Handler) as httpd:
         print(f"Local access:     http://localhost:{PORT}")
-        print(f"Tailscale access: http://100.99.127.126:{PORT}")
+        ts_ip = load_env().get("TAILSCALE_IP")
+        if ts_ip:
+            print(f"Tailscale access: http://{ts_ip}:{PORT}")
         httpd.serve_forever()
